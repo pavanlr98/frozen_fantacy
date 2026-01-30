@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris Frozen Fantasy - Artisan Ice Cream & Bakery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --soft-pink: #FFE5E8;
+            --rose: #E8B4B8;
+            --deep-rose: #C17882;
+            --charcoal: #2C2C2C;
+            --gold: #D4AF37;
+            --mint: #E8F5F0;
+            --lavender: #E6E0F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* Decorative background elements */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .bg-decoration::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--soft-pink) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-decoration::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--lavender) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -50px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, var(--soft-pink) 0%, var(--cream) 100%);
+            border-bottom: 3px solid var(--rose);
+        }
+
+        .logo-area {
+            position: relative;
+            display: inline-block;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--deep-rose);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px rgba(255, 229, 232, 0.8);
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--charcoal);
+            font-weight: 300;
+            letter-spacing: 4px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        .decorative-line {
+            width: 200px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px auto;
+            position: relative;
+            opacity: 0;
+            animation: expandWidth 0.8s ease-out 0.8s forwards;
+        }
+
+        .decorative-line::before,
+        .decorative-line::after {
+            content: '❋';
+            position: absolute;
+            top: -12px;
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .decorative-line::before { left: -30px; }
+        .decorative-line::after { right: -30px; }
+
+        /* Container */
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            z-index: 1;
+        }
+
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(193, 120, 130, 0.1);
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .intro p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Menu Grid */
+        .menu-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--deep-rose);
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+            animation: fadeInUp 1s ease-out 1.2s backwards;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        .menu-item:nth-child(1) { animation-delay: 1.3s; }
+        .menu-item:nth-child(2) { animation-delay: 1.4s; }
+        .menu-item:nth-child(3) { animation-delay: 1.5s; }
+        .menu-item:nth-child(4) { animation-delay: 1.6s; }
+        .menu-item:nth-child(5) { animation-delay: 1.7s; }
+        .menu-item:nth-child(6) { animation-delay: 1.8s; }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(193, 120, 130, 0.25);
+        }
+
+        .menu-item:hover::before {
+            opacity: 0.3;
+        }
+
+        .item-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .menu-item:hover .item-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .item-description {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--soft-pink) 100%);
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-top: 3px solid var(--rose);
+            position: relative;
+        }
+
+        .footer-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: var(--charcoal);
+        }
+
+        .contact-info strong {
+            color: var(--deep-rose);
+            font-weight: 600;
+        }
+
+        .hours {
+            margin-top: 30px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hours h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            font-size: 1rem;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes expandWidth {
+            from {
+                opacity: 0;
+                width: 0;
+            }
+            to {
+                opacity: 1;
+                width: 200px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .intro h2 {
+                font-size: 1.8rem;
+            }
+
+            .intro p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+
+    <header>
+        <div class="logo-area">
+            <h1>Paris Frozen<br>Fantasy</h1>
+            <div class="decorative-line"></div>
+            <p class="tagline">Artisan Ice Cream & Bakery</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <h2>A Taste of Paris, Frozen in Time</h2>
+            <p>Experience the elegance of French patisserie meets the delight of artisan gelato. Each creation is handcrafted with passion, using the finest ingredients to transport you to the charming streets of Paris with every bite.</p>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Ice Cream Flavors</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-icon">🍦</div>
+                    <h3 class="item-name">Lavender Honey</h3>
+                    <p class="item-description">Delicate lavender infused with pure wildflower honey, creating a floral symphony</p>
+                    <p class="item-price">₹180</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🍫</div>
+                    <h3 class="item-name">Dark Chocolate Noir</h3>
+                    <p class="item-description">Rich Belgian chocolate with hints of espresso and sea salt</p>
+                    <p class="item-price">₹200</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🍓</div>
+                    <h3 class="item-name">Rose Pistachio</h3>
+                    <p class="item-description">Persian rose water swirled with crushed Sicilian pistachios</p>
+                    <p class="item-price">₹220</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🥭</div>
+                    <h3 class="item-name">Mango Saffron</h3>
+                    <p class="item-description">Alphonso mango ribboned with precious saffron threads</p>
+                    <p class="item-price">₹190</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🍋</div>
+                    <h3 class="item-name">Citron Sorbet</h3>
+                    <p class="item-description">Refreshing lemon sorbet with champagne and mint crystals</p>
+                    <p class="item-price">₹170</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">☕</div>
+                    <h3 class="item-name">Salted Caramel</h3>
+                    <p class="item-description">Velvety caramel with Himalayan pink salt and butter toffee</p>
+                    <p class="item-price">₹195</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Bakery Delights</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-icon">🥐</div>
+                    <h3 class="item-name">Butter Croissant</h3>
+                    <p class="item-description">Flaky, golden layers of authentic French pastry perfection</p>
+                    <p class="item-price">₹120</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🍰</div>
+                    <h3 class="item-name">Opera Cake</h3>
+                    <p class="item-description">Almond sponge layered with coffee buttercream and chocolate ganache</p>
+                    <p class="item-price">₹280</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🧁</div>
+                    <h3 class="item-name">Macaron Tower</h3>
+                    <p class="item-description">Assorted French macarons in raspberry, vanilla, and pistachio</p>
+                    <p class="item-price">₹350 (6 pcs)</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🍮</div>
+                    <h3 class="item-name">Crème Brûlée</h3>
+                    <p class="item-description">Classic vanilla custard with caramelized sugar crust</p>
+                    <p class="item-price">₹180</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🥖</div>
+                    <h3 class="item-name">Pain au Chocolat</h3>
+                    <p class="item-description">Buttery pastry wrapped around premium dark chocolate batons</p>
+                    <p class="item-price">₹130</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-icon">🍪</div>
+                    <h3 class="item-name">Madeleine Cookies</h3>
+                    <p class="item-description">Delicate shell-shaped sponge cakes with lemon zest</p>
+                    <p class="item-price">₹150 (4 pcs)</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Visit Us Today</h3>
+            <p class="contact-info"><strong>Location:</strong> Your Local Market Area</p>
+            <p class="contact-info"><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+            <p class="contact-info"><strong>Email:</strong> hello@parisfrozenfantasy.com</p>
+            
+            <div class="hours">
+                <h4>Opening Hours</h4>
+                <p class="contact-info">Monday - Sunday<br>10:00 AM - 10:00 PM</p>
+            </div>
+
+            <p class="copyright">© 2026 Paris Frozen Fantasy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
